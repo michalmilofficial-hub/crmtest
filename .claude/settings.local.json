@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Claude_Preview__preview_start",
+      "Bash(mkdir -p _prototyp-statyczny)",
+      "Bash(mv index.html styles.css app.js _prototyp-statyczny/)",
+      "Bash(mkdir -p app)",
+      "Bash(cp _prototyp-statyczny/styles.css app/globals.css)",
+      "Bash(NEXT_PUBLIC_SUPABASE_URL=https://placeholder.supabase.co NEXT_PUBLIC_SUPABASE_ANON_KEY=placeholder npm run build)"
+    ]
+  }
+}

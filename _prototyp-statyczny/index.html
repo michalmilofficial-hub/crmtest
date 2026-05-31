@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apliko CRM</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+</head>
+<body>
+  <!-- ===================== EKRAN LOGOWANIA / REJESTRACJI ===================== -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-logo">A</div>
+        <h1>Apliko CRM</h1>
+        <p class="auth-subtitle">Twój prosty system do zarządzania relacjami z klientami</p>
+      </div>
+
+      <!-- Formularz logowania -->
+      <form id="login-form" class="auth-form">
+        <h2>Zaloguj się</h2>
+        <div class="field">
+          <label for="login-email">E-mail</label>
+          <input type="email" id="login-email" autocomplete="username" placeholder="jan@firma.pl" required />
+        </div>
+        <div class="field">
+          <label for="login-password">Hasło</label>
+          <input type="password" id="login-password" autocomplete="current-password" placeholder="••••••••" required />
+        </div>
+        <div class="auth-error" id="login-error"></div>
+        <button type="submit" class="btn btn-primary btn-block">Zaloguj się</button>
+        <p class="auth-switch">Nie masz konta? <a href="#" id="show-register">Zarejestruj się</a></p>
+      </form>
+
+      <!-- Formularz rejestracji -->
+      <form id="register-form" class="auth-form hidden">
+        <h2>Załóż konto</h2>
+        <div class="field">
+          <label for="reg-name">Imię i nazwisko</label>
+          <input type="text" id="reg-name" autocomplete="name" placeholder="Jan Kowalski" required />
+        </div>
+        <div class="field">
+          <label for="reg-email">E-mail</label>
+          <input type="email" id="reg-email" autocomplete="username" placeholder="jan@firma.pl" required />
+        </div>
+        <div class="field">
+          <label for="reg-password">Hasło</label>
+          <input type="password" id="reg-password" autocomplete="new-password" placeholder="Minimum 6 znaków" required />
+        </div>
+        <div class="auth-error" id="register-error"></div>
+        <button type="submit" class="btn btn-primary btn-block">Utwórz konto</button>
+        <p class="auth-switch">Masz już konto? <a href="#" id="show-login">Zaloguj się</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== APLIKACJA ===================== -->
+  <div id="app" class="app hidden">
+    <!-- Pasek boczny -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">A</div>
+        <span>Apliko CRM</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">◧</span> Pulpit
+        </a>
+        <a href="#" class="nav-item" data-view="contacts">
+          <span class="nav-icon">○</span> Kontakty
+        </a>
+        <a href="#" class="nav-item" data-view="companies">
+          <span class="nav-icon">▢</span> Firmy
+        </a>
+        <a href="#" class="nav-item" data-view="deals">
+          <span class="nav-icon">◈</span> Transakcje
+        </a>
+        <a href="#" class="nav-item" data-view="tasks">
+          <span class="nav-icon">✓</span> Zadania
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="avatar" id="user-avatar">JK</div>
+          <div class="user-meta">
+            <span class="user-name" id="user-name">Użytkownik</span>
+            <span class="user-email" id="user-email">email</span>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-block" id="logout-btn">Wyloguj się</button>
+      </div>
+    </aside>
+
+    <!-- Główny obszar -->
+    <main class="main">
+      <header class="topbar">
+        <h1 id="view-title">Pulpit</h1>
+        <div class="topbar-actions">
+          <input type="search" id="global-search" class="search-input" placeholder="Szukaj…" />
+          <button class="btn btn-primary" id="primary-action">+ Dodaj</button>
+        </div>
+      </header>
+      <div class="view-container" id="view-container"></div>
+    </main>
+  </div>
+
+  <!-- ===================== MODAL ===================== -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">Tytuł</h2>
+        <button class="modal-close" id="modal-close">×</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Powiadomienia toast -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

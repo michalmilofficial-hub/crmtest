@@ -1,0 +1,30 @@
+# zależności
+/node_modules
+/.pnp
+.pnp.js
+
+# next.js
+/.next/
+/out/
+
+# produkcja
+/build
+
+# środowisko — NIGDY nie commituj kluczy!
+.env.local
+.env*.local
+
+# logi
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# system
+.DS_Store
+*.pem
+
+# vercel
+.vercel
+
+# prototyp statyczny i konfiguracja podglądu Claude
+.claude/server.js
